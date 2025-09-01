@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>app91-email-checker</title>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background: #eef7ff;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+      color: #003366;
+    }
+
+    p.desc {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #0077b6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #005f8d;
+    }
+
+    .message-box {
+      margin-top: 16px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+
+    .success {
+      background: #e0f7e9;
+      color: #1b5e20;
+      border: 1px solid #66bb6a;
+    }
+
+    .error {
+      background: #fdecea;
+      color: #c62828;
+      border: 1px solid #e57373;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>app91-email-checker ✨</h1>
+    <p class="desc">入力した文字列がメール形式かどうかをチェックします。</p>
+
+    <input id="emailInput" type="text" placeholder="メールアドレスを入力" />
+    <button id="btn">チェック</button>
+
+    <!-- 成功メッセージ表示エリア -->
+    <div id="success" class="message-box success" aria-live="polite"></div>
+
+    <!-- エラーメッセージ表示エリア -->
+    <div id="error" class="message-box error" aria-live="polite"></div>
+  </div>
+
+  <script>
+    // ==================================================
+    // app91-email-checker / script.js
+    // 学習目的：
+    // 入力された文字列がメール形式かどうかを判定する
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    const emailInputEl = document.getElementById('emailInput');
+    const btnEl = document.getElementById('btn');
+    const successEl = document.getElementById('success');
+    const errorEl = document.getElementById('error');
+
+    /*---- 関数定義（チェック処理） ---------------------------*/
+    // TODO: 引数を受け取り、以下の条件でメッセージを返す
+    const checkFunc = (checkValue) => {
+      // - 空 → "⚠️ 入力してください"
+      // - 「@」を含まない → "⚠️ メール形式が正しくありません"
+      // - OK → "📧 有効なメールアドレスです！"
+
+      if (checkValue === '') {
+        return "⚠️ 入力してください";
+      } else if (checkValue.includes("@")) {
+        return "📧 有効なメールアドレスです！";
+      } else {
+        return "⚠️ メール形式が正しくありません";
+      }
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    const mainFunc = () => {
+      // TODO: 入力値を取得 → チェック関数を呼ぶ
+      const emailInputValue = emailInputEl.value;
+      const mainValue = checkFunc(emailInputValue);
+
+      // TODO: 成功なら successEl に、エラーなら errorEl に表示
+      // TODO: 両方のエリアを毎回リセットしてから切り替える
+      if (mainValue.startsWith("📧")) {
+        successEl.style.display = "block";
+        successEl.textContent = mainValue;
+        successEl.classList.add('success');
+
+        errorEl.style.display = "none";
+        errorEl.textContent = "";
+        errorEl.classList.remove('error');
+      } else {
+        errorEl.style.display = "block";
+        errorEl.textContent = mainValue;
+        errorEl.classList.add('error');
+
+        successEl.style.display = "none";
+        successEl.textContent = "";
+        successEl.classList.remove('success');
+
+      }
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたら mainFunc を実行
+    btnEl.addEventListener('click', () => {
+      mainFunc();
+    });
+  </script>
+</body>
+</html>
